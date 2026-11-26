@@ -59,6 +59,31 @@ export default function Checkout() {
     fullName: '', email: '', phone: '', address: '', city: '', state: '', zipCode: '',
   });
   const [placingOrder, setPlacingOrder] = useState(false);
+  const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('addresses');
+      if (stored) {
+        setSavedAddresses(JSON.parse(stored));
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
+
+  const handleSelectSavedAddress = (addr: any) => {
+    setShippingInfo({
+      fullName: addr.name || '',
+      email: user?.email || '',
+      phone: user?.phone || addr.phone || '',
+      address: addr.street || '',
+      city: addr.city || '',
+      state: addr.state || '',
+      zipCode: addr.zip || '',
+    });
+    toast.info(`Pre-filled address: ${addr.type || 'Saved Address'}`);
+  };
 
   const steps = [
     { id: 'shipping' as CheckoutStep, label: 'Shipping', icon: Truck },
@@ -319,6 +344,27 @@ export default function Checkout() {
                   </div>
                 </div>
                 <form id="checkout-shipping-form" onSubmit={handleShippingSubmit} className="px-6 py-6 space-y-5">
+                  {savedAddresses.length > 0 && (
+                    <div className="bg-indigo-50/40 border border-indigo-100 rounded-2xl p-4 mb-4">
+                      <label className="block text-xs font-bold text-indigo-700 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                        Quick Fill Saved Address
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {savedAddresses.map((addr) => (
+                          <button
+                            key={addr.id}
+                            type="button"
+                            onClick={() => handleSelectSavedAddress(addr)}
+                            className="inline-flex items-center gap-2 text-xs font-bold bg-white text-neutral-800 border border-neutral-200 hover:border-indigo-500 hover:text-indigo-600 rounded-xl px-4 py-2.5 transition-all shadow-sm"
+                          >
+                            <span>{addr.type === 'Home' ? '🏠' : addr.type === 'Work' ? '💼' : '📍'}</span>
+                            {addr.type} ({addr.name})
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <Input
                     label="Full Name"
                     placeholder="Name"

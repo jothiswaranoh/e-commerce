@@ -13,10 +13,8 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
     ChevronRight,
-    Crown,
     LogOut,
     ShieldCheck,
-    Sparkles,
 } from 'lucide-react-native';
 import AppText from '@/components/AppText';
 import { BORDERS, COLORS, SHADOWS, SPACING } from '@/lib/theme';
@@ -35,14 +33,7 @@ type SettingsItem =
     | (typeof APP_SETTINGS)[number]
     | (typeof SUPPORT_SETTINGS)[number];
 
-const SECTION_ACCENTS = {
-    ACCOUNT: ['#4F46E5', '#0F172A'] as [string, string],
-    ORDERS: ['#0F766E', '#0F172A'] as [string, string],
-    PREFERENCES: ['#7C2D12', '#111827'] as [string, string],
-    SUPPORT: ['#334155', '#020617'] as [string, string],
-};
-
-const SECTION_TITLES: Record<keyof typeof SECTION_ACCENTS, string> = {
+const SECTION_TITLES: Record<string, string> = {
     ACCOUNT: 'Account',
     ORDERS: 'Orders',
     PREFERENCES: 'Preferences',
@@ -113,23 +104,16 @@ export default function SettingsScreen() {
                     activeOpacity={item.type === 'link' ? 0.82 : 1}
                     onPress={() => handlePress(item)}
                 >
-                    <LinearGradient
-                        colors={['rgba(255,255,255,0.18)', 'rgba(255,255,255,0.08)']}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.settingIconShell}
-                    >
-                        <View style={[styles.settingIconCore, { backgroundColor: `${iconTint}22` }]}>
-                            <IconComponent size={20} color={iconTint} />
-                        </View>
-                    </LinearGradient>
+                    <View style={[styles.settingIconShell, { backgroundColor: `${iconTint}15` }]}>
+                        <IconComponent size={20} color={iconTint} />
+                    </View>
 
                     <View style={styles.settingContent}>
-                        <AppText variant="md" weight="semibold" color={COLORS.neutral[0]}>
+                        <AppText variant="md" weight="semibold" color={COLORS.neutral[900]}>
                             {item.title}
                         </AppText>
                         {'subtitle' in item && item.subtitle ? (
-                            <AppText variant="sm" color="rgba(255,255,255,0.64)">
+                            <AppText variant="xs" color={COLORS.neutral[500]}>
                                 {item.subtitle}
                             </AppText>
                         ) : null}
@@ -140,15 +124,15 @@ export default function SettingsScreen() {
                             value={settings[item.id]}
                             onValueChange={() => toggleSetting(item.id)}
                             trackColor={{
-                                false: 'rgba(148,163,184,0.35)',
-                                true: 'rgba(96,165,250,0.55)',
+                                false: 'rgba(148,163,184,0.3)',
+                                true: COLORS.primary.DEFAULT,
                             }}
                             thumbColor={settings[item.id] ? '#F8FAFC' : '#CBD5E1'}
                             ios_backgroundColor="rgba(148,163,184,0.2)"
                         />
                     ) : (
                         <View style={styles.chevronShell}>
-                            <ChevronRight size={18} color="rgba(255,255,255,0.72)" />
+                            <ChevronRight size={18} color={COLORS.neutral[400]} />
                         </View>
                     )}
                 </TouchableOpacity>
@@ -158,34 +142,29 @@ export default function SettingsScreen() {
     };
 
     const renderSection = (
-        title: keyof typeof SECTION_ACCENTS,
+        title: string,
         eyebrow: string,
         items: readonly SettingsItem[],
     ) => (
         <View style={styles.section} key={title}>
             <View style={styles.sectionHeader}>
-                <AppText variant="sm" weight="bold" color="#00000074" style={styles.sectionEyebrow}>
+                <AppText variant="xs" weight="bold" color={COLORS.neutral[500]} style={styles.sectionEyebrow}>
                     {eyebrow}
                 </AppText>
-                <AppText variant="xl" weight="bold" color="#343739">
+                <AppText variant="lg" weight="bold" color={COLORS.neutral[900]}>
                     {SECTION_TITLES[title]}
                 </AppText>
             </View>
 
-            <LinearGradient
-                colors={SECTION_ACCENTS[title]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.sectionCard}
-            >
+            <View style={styles.sectionCard}>
                 {items.map((item, index) => renderSettingItem(item, index === items.length - 1))}
-            </LinearGradient>
+            </View>
         </View>
     );
 
     return (
         <LinearGradient
-            colors={['#7598bb', '#E2E8F0', '#CBD5E1']}
+            colors={['#f5f3ff', '#f8fafc', '#e2e8f0']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.screen}
@@ -203,17 +182,17 @@ export default function SettingsScreen() {
                 >
                     <View style={styles.header}>
                         <View>
-                            <AppText variant="sm" weight="bold" color={COLORS.neutral[500]} style={styles.headerEyebrow}>
+                            <AppText variant="sm" weight="bold" color={COLORS.primary.DEFAULT} style={styles.headerEyebrow}>
                                 ACCOUNT HUB
                             </AppText>
-                            <AppText variant="3xl" weight="bold">
+                            <AppText variant="3xl" weight="bold" color={COLORS.neutral[900]}>
                                 Settings
                             </AppText>
                         </View>
                     </View>
 
                     <LinearGradient
-                        colors={['#111827', '#1E293B', '#312E81']}
+                        colors={[COLORS.primary.DEFAULT, '#4f46e5']}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={styles.heroCard}
@@ -221,7 +200,7 @@ export default function SettingsScreen() {
                         <View style={styles.heroTopRow}>
                             <View style={styles.heroStatus}>
                                 <ShieldCheck size={14} color="#86EFAC" />
-                                <AppText variant="xs" weight="semibold" color="#DCFCE7">
+                                <AppText variant="xs" weight="bold" color="#DCFCE7">
                                     Protected
                                 </AppText>
                             </View>
@@ -232,22 +211,17 @@ export default function SettingsScreen() {
                             activeOpacity={0.9}
                             onPress={() => router.push('/profile')}
                         >
-                            <LinearGradient
-                                colors={['#A5B4FC', '#7C3AED']}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 1 }}
-                                style={styles.avatar}
-                            >
-                                <AppText variant="xl" weight="bold" color={COLORS.neutral[0]}>
+                            <View style={styles.avatar}>
+                                <AppText variant="xl" weight="bold" color={COLORS.primary.DEFAULT}>
                                     {avatarLabel}
                                 </AppText>
-                            </LinearGradient>
+                            </View>
 
                             <View style={styles.profileContent}>
-                                <AppText variant="xl" weight="bold" color={COLORS.neutral[0]}>
+                                <AppText variant="lg" weight="bold" color={COLORS.neutral[0]}>
                                     {user?.name || 'Guest User'}
                                 </AppText>
-                                <AppText variant="sm" color="rgba(255,255,255,0.72)">
+                                <AppText variant="sm" color="rgba(255,255,255,0.75)">
                                     {user?.email || 'Sign in to sync your account'}
                                 </AppText>
                             </View>
@@ -299,17 +273,17 @@ export default function SettingsScreen() {
                             <LogOut size={18} color="#B91C1C" />
                         </View>
                         <View style={styles.logoutContent}>
-                            <AppText variant="md" weight="bold">
+                            <AppText variant="md" weight="bold" color={COLORS.neutral[900]}>
                                 {UI_TEXT.SIGN_OUT}
                             </AppText>
-                            <AppText variant="sm" color={COLORS.neutral[500]}>
+                            <AppText variant="xs" color={COLORS.neutral[500]}>
                                 End this session on this device
                             </AppText>
                         </View>
                         <ChevronRight size={18} color={COLORS.neutral[400]} />
                     </TouchableOpacity>
 
-                    <AppText variant="sm" color={COLORS.neutral[500]} style={styles.version}>
+                    <AppText variant="xs" color={COLORS.neutral[400]} style={styles.version}>
                         ShopHub v1.0.0
                     </AppText>
                 </ScrollView>
@@ -328,20 +302,20 @@ const styles = StyleSheet.create({
     orbOne: {
         position: 'absolute',
         top: 120,
-        right: -40,
+        right: -45,
         width: 180,
         height: 180,
         borderRadius: 90,
-        backgroundColor: 'rgba(255,255,255,0.35)',
+        backgroundColor: 'rgba(124,58,237,0.03)',
     },
     orbTwo: {
         position: 'absolute',
         top: 340,
-        left: -60,
+        left: -65,
         width: 220,
         height: 220,
         borderRadius: 110,
-        backgroundColor: 'rgba(191,219,254,0.28)',
+        backgroundColor: 'rgba(124,58,237,0.02)',
     },
     scrollView: {
         flex: 1,
@@ -354,67 +328,48 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'flex-start',
         justifyContent: 'space-between',
-        marginBottom: SPACING.xl,
+        marginBottom: SPACING.lg,
         paddingTop: SPACING.md,
     },
     headerEyebrow: {
         letterSpacing: 1.2,
         marginBottom: SPACING.xs,
     },
-    headerBadge: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: SPACING.xs,
-        paddingHorizontal: SPACING.md,
-        paddingVertical: SPACING.sm,
-        borderRadius: BORDERS.radius.full,
-        backgroundColor: 'rgba(255,255,255,0.72)',
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.8)',
-    },
     heroCard: {
-        borderRadius: 32,
+        borderRadius: 28,
         padding: SPACING.xl,
-        marginBottom: SPACING['2xl'],
-        ...SHADOWS.lg,
+        marginBottom: SPACING.xl,
+        ...SHADOWS.md,
     },
     heroTopRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        marginBottom: SPACING.xl,
+        marginBottom: SPACING.lg,
         gap: SPACING.sm,
-    },
-    heroPill: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: SPACING.xs,
-        paddingHorizontal: SPACING.md,
-        paddingVertical: SPACING.sm,
-        borderRadius: BORDERS.radius.full,
-        backgroundColor: 'rgba(222, 19, 19, 0.08)',
     },
     heroStatus: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: SPACING.xs,
         paddingHorizontal: SPACING.md,
-        paddingVertical: SPACING.sm,
+        paddingVertical: 4,
         borderRadius: BORDERS.radius.full,
-        backgroundColor: 'rgba(34,197,94,0.12)',
+        backgroundColor: 'rgba(255,255,255,0.18)',
     },
     profileCard: {
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: 'rgba(255,255,255,0.08)',
-        borderRadius: 26,
-        padding: SPACING.lg,
+        borderRadius: 24,
+        padding: SPACING.md,
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.08)',
     },
     avatar: {
-        width: 72,
-        height: 72,
-        borderRadius: 24,
+        width: 58,
+        height: 58,
+        borderRadius: 20,
+        backgroundColor: '#ffffff',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: SPACING.md,
@@ -422,14 +377,10 @@ const styles = StyleSheet.create({
     profileContent: {
         flex: 1,
     },
-    profileMeta: {
-        marginTop: SPACING.xs,
-        lineHeight: 18,
-    },
     profileChevron: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
+        width: 32,
+        height: 32,
+        borderRadius: 16,
         backgroundColor: 'rgba(255,255,255,0.12)',
         justifyContent: 'center',
         alignItems: 'center',
@@ -441,64 +392,58 @@ const styles = StyleSheet.create({
     },
     statCard: {
         flex: 1,
-        paddingVertical: SPACING.md,
-        borderRadius: 20,
-        backgroundColor: 'rgba(255,255,255,0.06)',
+        paddingVertical: SPACING.sm,
+        borderRadius: 16,
+        backgroundColor: 'rgba(255,255,255,0.08)',
         alignItems: 'center',
     },
     section: {
-        marginBottom: SPACING.xl,
+        marginBottom: SPACING.lg,
     },
     sectionHeader: {
-        marginBottom: SPACING.md,
+        marginBottom: SPACING.sm,
         paddingHorizontal: SPACING.xs,
     },
     sectionEyebrow: {
         letterSpacing: 1.2,
-        marginBottom: 6,
+        marginBottom: 2,
     },
     sectionCard: {
-        borderRadius: 28,
+        borderRadius: 24,
+        backgroundColor: '#ffffff',
         paddingHorizontal: SPACING.md,
-        paddingVertical: SPACING.sm,
-        ...SHADOWS.md,
+        paddingVertical: SPACING.xs,
+        borderWidth: 1,
+        borderColor: 'rgba(0, 0, 0, 0.05)',
+        ...SHADOWS.sm,
     },
     settingItem: {
         flexDirection: 'row',
         alignItems: 'center',
-        minHeight: 82,
+        minHeight: 70,
         gap: SPACING.md,
     },
     settingIconShell: {
-        width: 52,
-        height: 52,
-        borderRadius: 18,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    settingIconCore: {
-        width: 42,
-        height: 42,
+        width: 44,
+        height: 44,
         borderRadius: 14,
         justifyContent: 'center',
         alignItems: 'center',
     },
     settingContent: {
         flex: 1,
-        gap: 2,
+        gap: 1,
     },
     chevronShell: {
-        width: 34,
-        height: 34,
-        borderRadius: 17,
+        width: 28,
+        height: 28,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.08)',
     },
     divider: {
         height: 1,
-        backgroundColor: 'rgba(255,255,255,0.08)',
-        marginLeft: 68,
+        backgroundColor: COLORS.neutral[200],
+        marginLeft: 60,
     },
     logoutButton: {
         flexDirection: 'row',
@@ -506,15 +451,16 @@ const styles = StyleSheet.create({
         gap: SPACING.md,
         padding: SPACING.lg,
         borderRadius: 24,
-        backgroundColor: 'rgb(255, 255, 255)',
+        backgroundColor: '#ffffff',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.92)',
+        borderColor: 'rgba(0,0,0,0.05)',
         ...SHADOWS.sm,
+        marginTop: SPACING.sm,
     },
     logoutIcon: {
-        width: 44,
-        height: 44,
-        borderRadius: 16,
+        width: 40,
+        height: 40,
+        borderRadius: 14,
         backgroundColor: '#FEE2E2',
         justifyContent: 'center',
         alignItems: 'center',
@@ -524,6 +470,7 @@ const styles = StyleSheet.create({
     },
     version: {
         textAlign: 'center',
-        marginTop: SPACING.xl,
+        marginTop: SPACING.lg,
+        marginBottom: 20,
     },
 });
