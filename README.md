@@ -5,6 +5,7 @@ Dockerized full-stack eCommerce application.
 Stack:
 - Backend: Ruby on Rails
 - Frontend: React (Vite)
+- Mobile: React Native (Expo)
 - Database: PostgreSQL
 - Containers: Docker & Docker Compose
 
@@ -15,36 +16,27 @@ The project uses separate containers for development and production.
 # 📦 Project Structure
 
 .
-├── backend/
+├── backend-api/
 │   ├── Dockerfile.dev
 │   ├── Dockerfile.prod
 ├── web-app/
+├── mobile_app/
 ├── docker-compose.yml
-├── docker-compose.prod.yml
-└── .devcontainer/
+└── docker-compose.prod.yml
 
 ---
 
-# 🧑‍💻 Local Development (Dev Containers)
+# 🧑‍💻 Local Development (Docker)
 
 Development uses:
 - Dockerfile.dev
 - docker-compose.yml
-- VS Code Dev Containers
 
 ## Prerequisites
 
 - Docker installed
-- VS Code installed
-- Dev Containers extension
 
 ## Start Development
-
-Option 1 (Recommended - VS Code Dev Container):
-1. Open project in VS Code
-2. Click “Reopen in Container”
-
-Option 2 (Docker CLI):
 
 docker compose up --build
 
@@ -58,7 +50,7 @@ docker compose exec backend rails db:seed
 
 Frontend: http://localhost:5173  
 Backend: http://localhost:3000  
-Database: localhost:5433  
+Database: localhost:5434  
 
 Stop:
 
